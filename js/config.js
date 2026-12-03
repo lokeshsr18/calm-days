@@ -13,5 +13,5 @@
 //  NEVER put the "service_role" / "secret" key here.
 // =====================================================================
 
-export const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_URL_HERE';
-export const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+export const SUPABASE_URL = 'https://vycjrcgjgfqrwzfoghxe.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_pPgCAJ4ypbfQBJL2uypSRg_GS4uUavw';
