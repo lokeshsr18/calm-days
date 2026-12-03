@@ -66,4 +66,13 @@ create policy "own records" on public.records
   using      (user_id = auth.uid())
   with check (user_id = auth.uid());
 
+-- ---------- 4. LET LOGGED-IN USERS USE THE TABLES ----------------------
+-- (Some newer Supabase projects don't do this automatically.
+--  The security rules above still limit you to your own rows.)
+grant select, insert, update, delete on public.tasks, public.records to authenticated;
+
+-- ---------- 5. TELL SUPABASE'S API ABOUT THE NEW TABLES ------------------
+notify pgrst, 'reload schema';
+
 -- Done! You should see "Success. No rows returned".
+-- It's safe to run this whole file again at any time; nothing is deleted.
