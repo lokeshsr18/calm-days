@@ -69,7 +69,9 @@ create policy "own records" on public.records
 -- ---------- 4. LET LOGGED-IN USERS USE THE TABLES ----------------------
 -- (Some newer Supabase projects don't do this automatically.
 --  The security rules above still limit you to your own rows.)
-grant select, insert, update, delete on public.tasks, public.records to authenticated;
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.tasks   to authenticated;
+grant select, insert, update, delete on table public.records to authenticated;
 
 -- ---------- 5. TELL SUPABASE'S API ABOUT THE NEW TABLES ------------------
 notify pgrst, 'reload schema';
