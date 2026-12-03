@@ -1,0 +1,9 @@
+# Netlify settings. There is no "build" step: the files are served as they are.
+[build]
+  publish = "."
+
+# Always check for a fresh service worker, so app updates reach your phone
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

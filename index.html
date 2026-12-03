@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  index.html – the one and only page of Calm Days
+  ---------------------------------------------------------------------
+  The app is a "single page app": this page stays loaded, and JavaScript
+  (js/app.js) swaps the content inside <main id="view"> when you tap
+  Today / Tasks / History / Progress / Settings.
+  =====================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Makes the page fit phone screens properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Calm Days</title>
+  <meta name="description" content="A calm personal daily tracker." />
+
+  <!-- PWA ("install on home screen") settings -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#7fa58c" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Calm Days" />
+
+  <!-- A soft, very readable font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Our styles -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Set light/dark theme BEFORE the page draws, so it never flashes -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('calm-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Libraries (free, loaded from a CDN):
+       Supabase = database + login, Chart.js = charts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <!-- ============ LOGIN SCREEN (shown when you are logged out) ============ -->
+  <section id="login-screen" class="login" hidden>
+    <div class="login-card card">
+      <div class="login-logo" aria-hidden="true">🌿</div>
+      <h1>Calm Days</h1>
+      <p class="muted">Plan gently. Notice your progress.</p>
+
+      <form id="login-form" class="stack">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="login-email" autocomplete="email" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="login-password" autocomplete="current-password" minlength="6" required />
+        </label>
+        <button type="submit" class="btn btn-primary" id="login-submit">Log in</button>
+        <button type="button" class="btn btn-ghost" id="login-toggle">New here? Create your account</button>
+        <p id="login-message" class="form-message" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ MAIN APP (shown when you are logged in) ============ -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <a href="#today" class="brand"><span aria-hidden="true">🌿</span> Calm Days</a>
+
+      <!-- Laptop navigation (hidden on phones) -->
+      <nav class="topnav" aria-label="Main">
+        <a href="#today" data-route="today">Today</a>
+        <a href="#tasks" data-route="tasks">Tasks</a>
+        <a href="#history" data-route="history">History</a>
+        <a href="#progress" data-route="progress">Progress</a>
+        <a href="#settings" data-route="settings">Settings</a>
+      </nav>
+
+      <button class="icon-btn" id="theme-toggle" aria-label="Switch light or dark mode">🌙</button>
+    </header>
+
+    <!-- Each screen is drawn in here by js/app.js -->
+    <main id="view" class="view" tabindex="-1"></main>
+
+    <!-- Phone navigation bar at the bottom (hidden on laptops) -->
+    <nav class="tabbar" aria-label="Main">
+      <a href="#today" data-route="today"><span aria-hidden="true">☀️</span>Today</a>
+      <a href="#tasks" data-route="tasks"><span aria-hidden="true">📝</span>Tasks</a>
+      <a href="#history" data-route="history"><span aria-hidden="true">📖</span>History</a>
+      <a href="#progress" data-route="progress"><span aria-hidden="true">📈</span>Progress</a>
+      <a href="#settings" data-route="settings"><span aria-hidden="true">⚙️</span>Settings</a>
+    </nav>
+  </div>
+
+  <!-- Small message that pops up at the bottom, e.g. "Saved" -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Our app code. type="module" lets the files import from each other. -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
