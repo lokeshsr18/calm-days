@@ -9,10 +9,10 @@
 //
 //  The app's own files are fetched fresh whenever you're online, so
 //  updates you deploy show up automatically. If you ever rename or add
-//  files, update the APP_FILES list and the version (v1 -> v2) below.
+//  files, update the APP_FILES list and the version (for example v2 -> v3) below.
 // =====================================================================
 
-const CACHE = 'calm-days-v1';
+const CACHE = 'calm-days-v2';
 
 // The app's own files
 const APP_FILES = [
@@ -23,6 +23,7 @@ const APP_FILES = [
   './js/app.js',
   './js/config.js',
   './js/db.js',
+  './js/panel.js',
   './js/state.js',
   './js/theme.js',
   './js/utils.js',

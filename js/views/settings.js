@@ -12,7 +12,8 @@ export async function renderSettings(box) {
   const theme = getThemeChoice();
 
   box.innerHTML = `
-    <div class="page-head"><h1>Settings</h1></div>
+    <div class="page-head"><h1><span aria-hidden="true">⚙️</span> Settings</h1>
+      <p class="subtitle">Appearance, backups and your account.</p></div>
 
     <div class="card stack">
       <h3>Appearance</h3>

@@ -24,11 +24,12 @@ calm-days/
 │   ├── config.js         ← ⭐ YOUR Supabase keys go here (the only file you must edit)
 │   ├── app.js            ← starts the app, login, switches between screens
 │   ├── db.js             ← all talking to the database
+│   ├── panel.js          ← side panel + phone menu
 │   ├── state.js          ← data shared by the screens
 │   ├── theme.js          ← light / dark mode
 │   ├── utils.js          ← small helpers (dates, kind messages…)
 │   └── views/
-│       ├── day.js        ← Today + History screens
+│       ├── day.js        ← My Day + History screens
 │       ├── tasks.js      ← add / edit / archive tasks
 │       ├── progress.js   ← charts, streaks, calendar, wins
 │       └── settings.js   ← theme, CSV export, log out
@@ -144,8 +145,8 @@ laptop, and it's there. ✨
 
 # 🌱 Everyday use
 
-- **Today:** tap the round button to tick a task. Tap **Note ✎** to add a note or minutes (it saves by itself).
-- **Tasks:** add, edit, archive or restore tasks. Archiving keeps all the history.
+- **My Day:** tap the round circle to tick a task (it moves to *Completed*). Tap the task name to open the side panel and add a note or minutes (it saves by itself). Type in **Add a daily task** to add one quickly.
+- **Tasks:** add a task in the top bar; click any task to change its name, category or days, or to archive it. Archiving keeps all the history.
 - **History:** pick any past day. You can also fill in a day you forgot.
 - **Progress:** week or month charts, gentle streaks, a calendar (tap a day to open it), and your wins.
 - **Settings:** light/dark mode, **CSV backup**, log out.
@@ -160,7 +161,7 @@ The easiest way: on GitHub, open a file → ✏️ pencil → change → **Commi
 Netlify updates the site automatically in about a minute.
 
 Some easy first changes:
-- **Colours:** `css/style.css`, at the top (`--sage`, `--blue`, `--bg` …)
+- **Colours:** `css/style.css`, at the top (`--accent`, `--myday`, `--bg` …)
 - **Kind messages:** `js/utils.js` → `gentleMessage`
 - **Sample tasks:** `js/db.js` → `addSampleTasksIfEmpty`
 - **Categories:** `js/utils.js` → `CATEGORIES` *and* the `check (category in (...))` line in `supabase/schema.sql`

@@ -37,16 +37,16 @@ export async function renderProgress(box, params) {
   const today = todayISO();
 
   box.innerHTML = `
-    <div class="page-head"><h1>Your progress</h1>
-      <p class="muted">Small steps, noticed kindly.</p></div>
+    <div class="page-head"><h1><span aria-hidden="true">📈</span> Progress</h1>
+      <p class="subtitle">Small steps, noticed kindly.</p></div>
     <div class="row">
       <div class="chips" role="group" aria-label="Period">
         <a class="chip" href="#progress?m=week" aria-pressed="${mode === 'week'}">Week</a>
         <a class="chip" href="#progress?m=month" aria-pressed="${mode === 'month'}">Month</a>
       </div>
       <span class="spacer"></span>
-      <a class="icon-btn" style="display:grid;place-items:center;text-decoration:none" href="#progress?m=${mode}&o=${offset - 1}" aria-label="Earlier">‹</a>
-      <a class="icon-btn" style="display:grid;place-items:center;text-decoration:none;${offset === 0 ? 'visibility:hidden' : ''}" href="#progress?m=${mode}&o=${offset + 1}" aria-label="Later">›</a>
+      <a class="icon-btn" href="#progress?m=${mode}&o=${offset - 1}" aria-label="Earlier">‹</a>
+      <a class="icon-btn" style="${offset === 0 ? 'visibility:hidden' : ''}" href="#progress?m=${mode}&o=${offset + 1}" aria-label="Later">›</a>
     </div>
     <h2 class="section">${esc(title)}</h2>
     <p class="muted" id="loading">Loading…</p>`;
@@ -209,6 +209,8 @@ function drawChart(canvas, days, doneByDay, mode) {
   const sage = css.getPropertyValue('--sage').trim();
   const muted = css.getPropertyValue('--muted').trim();
   const border = css.getPropertyValue('--border').trim();
+  // Use the same font as the rest of the app
+  window.Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
 
   const labels = days.map(iso => mode === 'week'
     ? fromISO(iso).toLocaleDateString(undefined, { weekday: 'short' })
@@ -234,10 +236,10 @@ function drawChart(canvas, days, doneByDay, mode) {
         tooltip: { callbacks: { title: (items) => shortDate(days[items[0].dataIndex]) } },
       },
       scales: {
-        x: { grid: { display: false }, ticks: { color: muted, font: { family: 'Nunito' } } },
+        x: { grid: { display: false }, ticks: { color: muted } },
         y: {
           beginAtZero: true,
-          ticks: { precision: 0, color: muted, font: { family: 'Nunito' } },
+          ticks: { precision: 0, color: muted },
           grid: { color: border },
           border: { display: false },
         },

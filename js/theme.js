@@ -21,9 +21,11 @@ export function applyTheme(choice = getThemeChoice()) {
   const theme = choice === 'system' ? (systemDark ? 'dark' : 'light') : choice;
   document.documentElement.setAttribute('data-theme', theme);
 
-  // Moon icon in light mode, sun icon in dark mode
-  const btn = document.getElementById('theme-toggle');
-  if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+  // Sidebar button: offer the OTHER mode
+  const icon = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+  if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+  if (label) label.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
 
   // Tell the page (e.g. the charts) that colours changed
   window.dispatchEvent(new CustomEvent('themechange'));

@@ -8,8 +8,9 @@
 // =====================================================================
 
 import { auth, isConfigured, addSampleTasksIfEmpty } from './db.js';
-import { state, refreshTasks } from './state.js';
+import { state, refreshTasks, updateCounts } from './state.js';
 import { applyTheme, toggleTheme } from './theme.js';
+import { closePanel } from './panel.js';
 import { esc } from './utils.js';
 
 import { renderToday, renderHistory } from './views/day.js';
@@ -70,11 +71,17 @@ async function enterApp(user) {
   state.user = user;
   loginScreen.hidden = true;
   appScreen.hidden = false;
-  view.innerHTML = '<p class="muted">Loading your day…</p>';
+  view.innerHTML = '<p class="muted" style="padding:2rem">Loading your day…</p>';
+
+  // Show your email and first letter in the sidebar
+  const email = user.email || '';
+  document.getElementById('account-email').textContent = email;
+  document.getElementById('avatar').textContent = (email[0] || '🙂').toUpperCase();
 
   try {
     await addSampleTasksIfEmpty(); // only does something the very first time
     await refreshTasks();
+    updateCounts();
   } catch (err) {
     console.error(err);
   }
@@ -86,6 +93,7 @@ async function enterApp(user) {
 function leaveApp() {
   state.user = null;
   state.tasks = [];
+  closePanel();
   window.removeEventListener('hashchange', route);
   appScreen.hidden = true;
   showLogin();
@@ -105,11 +113,17 @@ async function route() {
     else a.removeAttribute('aria-current');
   });
 
+  // A new screen starts with the detail panel closed
+  closePanel();
+  // My Day gets its own soft coloured background
+  document.getElementById('main').dataset.page = routeName;
+
   // Each screen draws into a fresh box. If you switch screens quickly,
   // an old, slow screen draws into a box that is no longer on the page,
   // so it can't overwrite the new one.
   const box = document.createElement('div');
   view.replaceChildren(box);
+  document.getElementById('main').scrollTo(0, 0);
   window.scrollTo(0, 0);
 
   try {
@@ -117,7 +131,7 @@ async function route() {
   } catch (err) {
     console.error(err);
     box.innerHTML = `
-      <div class="card empty">
+      <div class="card empty" style="margin:1.5rem">
         <div class="big">☁️</div>
         <p>Something didn't load just now.</p>
         <p class="small">${esc(err.message || err)}</p>
