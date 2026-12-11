@@ -7,6 +7,8 @@ import { auth, getAllRecords } from '../db.js';
 import { state, refreshTasks, taskById } from '../state.js';
 import { esc, todayISO, frequencyLabel, toast } from '../utils.js';
 import { getThemeChoice, setThemeChoice } from '../theme.js';
+import { getAllSessions, getAllEntries } from '../workout/wdb.js';
+import { entrySummary, statusInfo } from '../workout/common.js';
 
 export async function renderSettings(box) {
   const theme = getThemeChoice();
@@ -31,6 +33,7 @@ export async function renderSettings(box) {
       <div class="row">
         <button class="btn btn-primary" id="export-records">⬇️ Progress records (CSV)</button>
         <button class="btn btn-soft" id="export-tasks">⬇️ Task list (CSV)</button>
+        <button class="btn btn-soft" id="export-workouts">⬇️ Workouts (CSV)</button>
       </div>
     </div>
 
@@ -82,6 +85,39 @@ export async function renderSettings(box) {
     }
     downloadCSV(`calm-days-tasks-${todayISO()}.csv`, rows);
     toast('Task list downloaded 🌿');
+  };
+
+  // Export: workout sessions, one row per exercise
+  box.querySelector('#export-workouts').onclick = async (e) => {
+    e.target.disabled = true;
+    try {
+      const [sessions, entries] = await Promise.all([getAllSessions(), getAllEntries()]);
+      const byId = new Map(sessions.map(x => [x.id, x]));
+      const rows = [['Date', 'Workout', 'Status', 'Exercise', 'Type', 'Per side', 'Sets done', 'Actual values',
+        'Exercise done', 'Activity', 'Minutes', 'Distance km', 'Intensity', 'Exercise notes', 'Session notes']];
+      const withEntries = new Set(entries.map(x => x.session_id));
+      for (const en of entries) {
+        const ss = byId.get(en.session_id);
+        if (!ss) continue;
+        const done = (en.sets || []).filter(x => x.done && x.value > 0);
+        rows.push([ss.day, ss.workout_name, statusInfo(ss.status).label, en.name, en.kind, en.per_side ? 'Yes' : 'No',
+          en.kind === 'cardio' ? '' : done.length, en.kind === 'cardio' ? '' : entrySummary(en),
+          en.completed ? 'Yes' : 'No', en.activity, en.minutes ?? '', en.distance_km ?? '', en.intensity, en.notes, ss.notes]);
+      }
+      // sessions with no exercises recorded (e.g. skipped, rest day)
+      for (const ss of sessions) {
+        if (!withEntries.has(ss.id)) rows.push([ss.day, ss.workout_name, statusInfo(ss.status).label, '', '', '', '', '', '', '', '', '', '', '', ss.notes]);
+      }
+      const header = rows.shift();
+      rows.sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+      downloadCSV(`calm-days-workouts-${todayISO()}.csv`, [header, ...rows]);
+      toast(`Downloaded ${sessions.length} workout days 🌿`);
+    } catch (err) {
+      console.error(err);
+      toast('Couldn\'t export workouts. Did you run supabase/workout.sql?');
+    } finally {
+      e.target.disabled = false;
+    }
   };
 
   // Log out

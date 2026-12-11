@@ -33,7 +33,18 @@ calm-days/
 │       ├── tasks.js      ← add / edit / archive tasks
 │       ├── progress.js   ← charts, streaks, calendar, wins
 │       └── settings.js   ← theme, CSV export, log out
-├── supabase/schema.sql   ← creates the database tables (run once)
+├── js/workout/           ← 🏋️ the Workout Tracker (separate module)
+│   ├── dashboard.js      ← Workout home: today, week, stats, charts
+│   ├── session.js        ← one workout: sets, reps, cardio, Finish
+│   ├── history.js        ← all past sessions
+│   ├── exercise.js       ← one exercise over time
+│   ├── plan.js           ← edit your weekly plan
+│   ├── plan-seed.js      ← the starting weekly plan + 8-week guide
+│   ├── wdb.js            ← workout database calls
+│   ├── common.js         ← round progress chart, labels, helpers
+│   └── charts.js         ← chart helper
+├── supabase/schema.sql   ← creates the daily-tracker tables (run once)
+├── supabase/workout.sql  ← creates the workout tables (run once)
 ├── manifest.webmanifest  ← makes it installable (PWA)
 ├── sw.js                 ← service worker (install + fast loading)
 ├── icons/                ← app icons
@@ -141,6 +152,15 @@ Open your Netlify address on your phone and log in once.
 Calm Days now opens like a normal app. Tick something on your phone, refresh on your
 laptop, and it's there. ✨
 
+## Step 9: Switch on the Workout Tracker (one time)
+
+1. Supabase → **SQL Editor** → **New query**.
+2. Open **`supabase/workout.sql`** on GitHub, copy **all** of it, paste, and click **Run**.
+3. You should see **"Success. No rows returned"**.
+4. In the app, click **🏋️ Workout** in the sidebar. Your weekly plan is added automatically the first time.
+
+This only adds new tables. Your daily tasks and records are not touched.
+
 ---
 
 # 🌱 Everyday use
@@ -149,7 +169,15 @@ laptop, and it's there. ✨
 - **Tasks:** add a task in the top bar; click any task to change its name, category or days, or to archive it. Archiving keeps all the history.
 - **History:** pick any past day. You can also fill in a day you forgot.
 - **Progress:** week or month charts, gentle streaks, a calendar (tap a day to open it), and your wins.
-- **Settings:** light/dark mode, **CSV backup**, log out.
+- **Settings:** light/dark mode, **CSV backups** (tasks, records, workouts), log out.
+
+### 🏋️ Workout
+- **Workout home:** today's workout with a **round progress chart**. It has one slice per exercise and becomes a full circle when every exercise is done. Below it: this week (Mon–Sun), your numbers, the 8-week guide, charts and recent workouts.
+- **Doing a workout:** tap **Start workout**. For each exercise, type the reps (or seconds) you actually did in each set. Typing a number ticks the set. **Even 1 set of 1 rep counts as done.** Use **+ Add set / − Remove set** freely. For cardio, enter minutes (and distance, intensity, notes if you like).
+- **Finish workout** saves it as *Completed* (everything done) or *Partly done*. **Skip today** marks it skipped. Opening a workout never saves anything by itself.
+- **Sunday (Recovery):** choose **Rest day** or **Active recovery**. Walking and stretching are optional.
+- **History:** every session; filter "Not finished"; open any session to edit it. Tap an exercise name for its full history with "vs before" comparison.
+- **Edit plan:** change any day's name, focus or tip; add, edit, reorder or remove exercises and their suggested targets. Removing keeps your history.
 
 💾 **Backup habit:** once a month, go to Settings → download both CSV files.
 

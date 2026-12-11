@@ -12,7 +12,7 @@
 //  files, update the APP_FILES list and the version (for example v2 -> v3) below.
 // =====================================================================
 
-const CACHE = 'calm-days-v2';
+const CACHE = 'calm-days-v3';
 
 // The app's own files
 const APP_FILES = [
@@ -31,6 +31,15 @@ const APP_FILES = [
   './js/views/tasks.js',
   './js/views/progress.js',
   './js/views/settings.js',
+  './js/workout/wdb.js',
+  './js/workout/plan-seed.js',
+  './js/workout/common.js',
+  './js/workout/charts.js',
+  './js/workout/dashboard.js',
+  './js/workout/session.js',
+  './js/workout/history.js',
+  './js/workout/exercise.js',
+  './js/workout/plan.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
 ];

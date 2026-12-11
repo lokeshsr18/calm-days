@@ -18,6 +18,13 @@ import { renderTasks } from './views/tasks.js';
 import { renderProgress } from './views/progress.js';
 import { renderSettings } from './views/settings.js';
 
+// Workout Tracker (a separate module in js/workout/)
+import { renderWorkout } from './workout/dashboard.js';
+import { renderWorkoutSession } from './workout/session.js';
+import { renderWorkoutHistory } from './workout/history.js';
+import { renderWorkoutExercise } from './workout/exercise.js';
+import { renderWorkoutPlan } from './workout/plan.js';
+
 // Which function draws which screen
 const ROUTES = {
   today: renderToday,
@@ -25,6 +32,11 @@ const ROUTES = {
   history: renderHistory,
   progress: renderProgress,
   settings: renderSettings,
+  workout: renderWorkout,
+  'workout-session': renderWorkoutSession,
+  'workout-history': renderWorkoutHistory,
+  'workout-exercise': renderWorkoutExercise,
+  'workout-plan': renderWorkoutPlan,
 };
 
 const loginScreen = document.getElementById('login-screen');
@@ -107,9 +119,11 @@ async function route() {
   const params = new URLSearchParams(query || '');
 
   // Highlight the current tab in both navigation bars
+  // (all "workout-…" screens highlight the Workout item)
   document.querySelectorAll('[data-route]').forEach(a => {
-    a.classList.toggle('active', a.dataset.route === routeName);
-    if (a.dataset.route === routeName) a.setAttribute('aria-current', 'page');
+    const on = a.dataset.route === routeName || routeName.startsWith(a.dataset.route + '-');
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
 
